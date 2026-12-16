@@ -40,24 +40,26 @@ VALUE_COL = 29
 
 THEMES = {
     "dark": {
-        "bg": "#030B07",
-        "border": "#10B981",
-        "border_opacity": "0.32",
-        "key": "#34D399",
-        "value": "#F8FAFC",
-        "muted": "#94A3B8",
-        "ascii": "#34D399",
-        "footer": "#64748B",
+        "bg": "#161b22",
+        "header": "#c9d1d9",
+        "key": "#ffa657",
+        "value": "#a5d6ff",
+        "muted": "#616e7f",
+        "ascii": "#c9d1d9",
+        "streak": "#f85149",
+        "best": "#3fb950",
+        "footer": "#616e7f",
     },
     "light": {
-        "bg": "#F2FBF5",
-        "border": "#059669",
-        "border_opacity": "0.22",
-        "key": "#047857",
-        "value": "#064E3B",
-        "muted": "#6B7280",
-        "ascii": "#047857",
-        "footer": "#64748B",
+        "bg": "#f6f8fa",
+        "header": "#24292f",
+        "key": "#953800",
+        "value": "#0a3069",
+        "muted": "#c2cfde",
+        "ascii": "#24292f",
+        "streak": "#cf222e",
+        "best": "#1a7f37",
+        "footer": "#6e7781",
     },
 }
 
@@ -145,11 +147,11 @@ def dots_for(field_id: str, value: str) -> str:
     return "." * max(1, end - prefix - 1 - len(value))
 
 
-def field(value: str, element_id: str) -> str:
+def field(value: str, element_id: str, cls: str = "value") -> str:
     return (
         span("cc", dots_for(element_id, value), element_id + "_dots")
         + span("cc", " ")
-        + span("value", value, element_id)
+        + span(cls, value, element_id)
     )
 
 
@@ -201,11 +203,11 @@ def stat_streak(stats: dict) -> str:
         span("cc", ". ")
         + span("key", "Streak:")
         + span("cc", " ")
-        + field(f"{stats['streak']} days", "streak_data")
+        + field(f"{stats['streak']} days", "streak_data", "streak")
         + span("cc", " | ")
         + span("key", "Best:")
         + span("cc", " ")
-        + field(f"{stats['best_streak']} days", "best_streak")
+        + field(f"{stats['best_streak']} days", "best_streak", "best")
     )
 
 
@@ -224,27 +226,26 @@ def art_block(lines: list[str]) -> str:
 def build_svg(theme: str, art: list[str], stats: dict) -> str:
     c = THEMES[theme]
     right_lines = [
-        line(30, span("key", "durgesh@github") + span("cc", " " + "-" * 42)),
+        line(30, span("header", "durgesh@github") + span("header", " " + "-" * 42)),
         line(50, kv("OS", "Windows 11, Android, Linux")),
         line(70, kv("Role", "Data Analyst")),
-        line(90, kv("Location", "Mumbai, India")),
-        line(110, kv("Certification", "Complete ML & Data Science Course")),
-        line(130, kv("Status", "Building + Learning + Shipping")),
-        line(170, kv("Languages.Programming", "Python, R, SQL")),
-        line(190, kv("Languages.Analytics", "Pandas, NumPy, Jupyter")),
-        line(210, kv("Languages.ML", "Scikit-Learn, TensorFlow, PyTorch")),
-        line(230, kv("Languages.Database", "PostgreSQL, MongoDB, Supabase")),
-        line(250, kv("Languages.Infra", "Docker, Git, MLflow, Kubernetes")),
-        line(290, span("cc", "- ") + span("key", "Contact") + span("cc", " " + "-" * 48)),
-        line(310, kv("Email", "durgeshshukla964@gmail.com")),
-        line(330, kv("GitHub", "@beingDurgesh")),
-        line(350, kv("Twitter", "@n0twotuthink")),
-        line(370, kv("Instagram", "@n0twotuthink")),
-        line(410, span("cc", "- ") + span("key", "GitHub Stats") + span("cc", " " + "-" * 43)),
-        line(430, stat_repos(stats)),
-        line(450, stat_commits(stats)),
-        line(470, stat_prs(stats)),
-        line(490, stat_streak(stats)),
+        line(90, kv("Tools", "VS Code, OpenCode, Codex")),
+        line(110, kv("Status", "Building + Learning + Shipping")),
+        line(150, kv("Languages.Programming", "Python, R, SQL")),
+        line(170, kv("Languages.Analytics", "Pandas, NumPy, Jupyter")),
+        line(190, kv("Languages.ML", "Scikit-Learn, TensorFlow, PyTorch")),
+        line(210, kv("Languages.Database", "PostgreSQL, MongoDB, Supabase")),
+        line(230, kv("Languages.Infra", "Docker, Git, MLflow, Kubernetes")),
+        line(270, span("header", "- Contact") + span("header", " " + "-" * 48)),
+        line(290, kv("Email", "durgeshshukla964@gmail.com")),
+        line(310, kv("GitHub", "@beingDurgesh")),
+        line(330, kv("Twitter", "@n0twotuthink")),
+        line(350, kv("Instagram", "@n0twotuthink")),
+        line(390, span("header", "- GitHub Stats") + span("header", " " + "-" * 43)),
+        line(410, stat_repos(stats)),
+        line(430, stat_commits(stats)),
+        line(450, stat_prs(stats)),
+        line(470, stat_streak(stats)),
     ]
 
     return f'''<?xml version='1.0' encoding='UTF-8'?>
@@ -258,14 +259,16 @@ def build_svg(theme: str, art: list[str], stats: dict) -> str:
   font-display: swap;
   size-adjust: 109%;
 }}
+.header {{ fill: {c['header']}; }}
 .key {{ fill: {c['key']}; }}
 .value {{ fill: {c['value']}; }}
 .cc {{ fill: {c['muted']}; }}
 .ascii {{ fill: {c['ascii']}; }}
+.streak {{ fill: {c['streak']}; }}
+.best {{ fill: {c['best']}; }}
 text, tspan {{ white-space: pre; }}
 </style>
 <rect width="{WIDTH}" height="{HEIGHT}" rx="15" fill="{c['bg']}"/>
-<rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="14" fill="none" stroke="{c['border']}" stroke-opacity="{c['border_opacity']}" stroke-width="1.5"/>
 <text x="{ART_X}" y="{ART_Y}" class="ascii" font-size="{ART_FONT_SIZE}px" xml:space="preserve">
 {art_block(art)}
 </text>

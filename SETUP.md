@@ -43,7 +43,7 @@ fetch counts as one view, so the number can creep up by roughly one per day.
 
 ## Editing the static rows
 
-The name, OS, role, location, certification, status, language lists, and
+The name, OS, role, tools, status, language lists, and
 contact rows live in `scripts/build_svg.py` (the `build_svg` function). Change
 the text, then run:
 
