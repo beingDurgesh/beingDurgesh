@@ -1,0 +1,56 @@
+name: Profile card
+
+on:
+  schedule:
+    # 18:00 UTC = 23:30 IST, after the day's contributions are counted.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "dark_mode.svg"
+      - "light_mode.svg"
+      - "cache/stats.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-card
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: cache/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r cache/requirements.txt
+
+      - name: Refresh card
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+        run: python update.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dark_mode.svg light_mode.svg cache/stats.json
+          if git diff --cached --quiet; then
+            echo "Card is already up to date."
+            exit 0
+          fi
+          git commit -m "chore: refresh profile card [skip ci]"
+          git push

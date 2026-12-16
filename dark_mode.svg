@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="530" viewBox="0 0 985 530" font-family="ConsolasFallback,Consolas,monospace" font-size="16px" role="img" aria-label="Durgesh Shukla's GitHub profile card">
+<title>Durgesh Shukla - GitHub profile card</title>
+<desc>ASCII portrait, profile details, and live GitHub statistics for Durgesh Shukla.</desc>
+<style>
+@font-face {
+  src: local('Consolas'), local('Consolas Bold');
+  font-family: 'ConsolasFallback';
+  font-display: swap;
+  size-adjust: 109%;
+}
+.key { fill: #34D399; }
+.value { fill: #F8FAFC; }
+.cc { fill: #94A3B8; }
+.ascii { fill: #34D399; }
+text, tspan { white-space: pre; }
+</style>
+<rect width="985" height="530" rx="15" fill="#030B07"/>
+<rect x="1" y="1" width="983" height="528" rx="14" fill="none" stroke="#10B981" stroke-opacity="0.32" stroke-width="1.5"/>
+<text x="15" y="73" class="ascii" font-size="12px" xml:space="preserve">
+<tspan x="15" y="73"/>
+<tspan x="15" y="89">             ----</tspan>
+<tspan x="15" y="105">             -@@@@@############--  -#-</tspan>
+<tspan x="15" y="121">      -----#--#@@@@@@@@@@@@@@@@@@#  @@-</tspan>
+<tspan x="15" y="137"> -##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-#@@-</tspan>
+<tspan x="15" y="153"> -##@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#</tspan>
+<tspan x="15" y="169">    -#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-</tspan>
+<tspan x="15" y="185">  -#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan>
+<tspan x="15" y="201">-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@###--</tspan>
+<tspan x="15" y="217">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan>
+<tspan x="15" y="233">@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@</tspan>
+<tspan x="15" y="249">-- #@@@@@@@@@@@@###---- -@@@@@@@@@@@@@@@@@@@@@@@</tspan>
+<tspan x="15" y="265">   @@@@@@@@@######- ----@@@@@@@@@@@@@@@@@@@@@@@@</tspan>
+<tspan x="15" y="281">  -@@@###@---#---------#@###--- #@@@@@@@@@@@@#-#</tspan>
+<tspan x="15" y="297">  -@#--@@# ##-#@##-------- --###@@@@@@@@@@@@@-</tspan>
+<tspan x="15" y="313">  -- -@@@#-@- -##-@----------#@@@@@@#@@@@@@@@-</tspan>
+<tspan x="15" y="329">    -@@@@# -#----##--------##@@##-#--@@@@##@#</tspan>
+<tspan x="15" y="345">      #@@@# --###---------@--#@- -#-@@@##  --</tspan>
+<tspan x="15" y="361">     -@##-##-- -----------@ -----##@@@@-</tspan>
+<tspan x="15" y="377">           -##---- -------##---##@@@@#-#-</tspan>
+<tspan x="15" y="393">              --##----  -----##@@@@@@-</tspan>
+<tspan x="15" y="409">                 --########--- -------</tspan>
+<tspan x="15" y="425">                     ----</tspan>
+<tspan x="15" y="441"/>
+</text>
+<text x="380" y="30" xml:space="preserve">
+<tspan x="380" y="30"><tspan class="key">durgesh@github</tspan><tspan class="cc"> ------------------------------------------</tspan></tspan>
+<tspan x="380" y="50"><tspan class="cc">. </tspan><tspan class="key">OS:</tspan><tspan class="cc"> ...................... </tspan><tspan class="value">Windows 11, Android, Linux</tspan></tspan>
+<tspan x="380" y="70"><tspan class="cc">. </tspan><tspan class="key">Role:</tspan><tspan class="cc"> .................... </tspan><tspan class="value">Data Analyst</tspan></tspan>
+<tspan x="380" y="90"><tspan class="cc">. </tspan><tspan class="key">Location:</tspan><tspan class="cc"> ................ </tspan><tspan class="value">Mumbai, India</tspan></tspan>
+<tspan x="380" y="110"><tspan class="cc">. </tspan><tspan class="key">Certification:</tspan><tspan class="cc"> ........... </tspan><tspan class="value">Complete ML &amp; Data Science Course</tspan></tspan>
+<tspan x="380" y="130"><tspan class="cc">. </tspan><tspan class="key">Status:</tspan><tspan class="cc"> .................. </tspan><tspan class="value">Building + Learning + Shipping</tspan></tspan>
+<tspan x="380" y="170"><tspan class="cc">. </tspan><tspan class="key">Languages.Programming:</tspan><tspan class="cc"> ... </tspan><tspan class="value">Python, R, SQL</tspan></tspan>
+<tspan x="380" y="190"><tspan class="cc">. </tspan><tspan class="key">Languages.Analytics:</tspan><tspan class="cc"> ..... </tspan><tspan class="value">Pandas, NumPy, Jupyter</tspan></tspan>
+<tspan x="380" y="210"><tspan class="cc">. </tspan><tspan class="key">Languages.ML:</tspan><tspan class="cc"> ............ </tspan><tspan class="value">Scikit-Learn, TensorFlow, PyTorch</tspan></tspan>
+<tspan x="380" y="230"><tspan class="cc">. </tspan><tspan class="key">Languages.Database:</tspan><tspan class="cc"> ...... </tspan><tspan class="value">PostgreSQL, MongoDB, Supabase</tspan></tspan>
+<tspan x="380" y="250"><tspan class="cc">. </tspan><tspan class="key">Languages.Infra:</tspan><tspan class="cc"> ......... </tspan><tspan class="value">Docker, Git, MLflow, Kubernetes</tspan></tspan>
+<tspan x="380" y="290"><tspan class="cc">- </tspan><tspan class="key">Contact</tspan><tspan class="cc"> ------------------------------------------------</tspan></tspan>
+<tspan x="380" y="310"><tspan class="cc">. </tspan><tspan class="key">Email:</tspan><tspan class="cc"> ................... </tspan><tspan class="value">durgeshshukla964@gmail.com</tspan></tspan>
+<tspan x="380" y="330"><tspan class="cc">. </tspan><tspan class="key">GitHub:</tspan><tspan class="cc"> .................. </tspan><tspan class="value">@beingDurgesh</tspan></tspan>
+<tspan x="380" y="350"><tspan class="cc">. </tspan><tspan class="key">Twitter:</tspan><tspan class="cc"> ................. </tspan><tspan class="value">@n0twotuthink</tspan></tspan>
+<tspan x="380" y="370"><tspan class="cc">. </tspan><tspan class="key">Instagram:</tspan><tspan class="cc"> ............... </tspan><tspan class="value">@n0twotuthink</tspan></tspan>
+<tspan x="380" y="410"><tspan class="cc">- </tspan><tspan class="key">GitHub Stats</tspan><tspan class="cc"> -------------------------------------------</tspan></tspan>
+<tspan x="380" y="430"><tspan class="cc">. </tspan><tspan class="key">Repos:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="repo_data_dots">...</tspan><tspan class="cc"> </tspan><tspan class="value" id="repo_data">20</tspan><tspan class="cc"> {</tspan><tspan class="key">Contributed:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="contrib_data_dots">....</tspan><tspan class="cc"> </tspan><tspan class="value" id="contrib_data">9</tspan><tspan class="cc">} | </tspan><tspan class="key">Stars:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="star_data_dots">............</tspan><tspan class="cc"> </tspan><tspan class="value" id="star_data">9</tspan></tspan>
+<tspan x="380" y="450"><tspan class="cc">. </tspan><tspan class="key">Commits:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="commit_data_dots">.................</tspan><tspan class="cc"> </tspan><tspan class="value" id="commit_data">175</tspan><tspan class="cc"> | </tspan><tspan class="key">Followers:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="follower_data_dots">.......</tspan><tspan class="cc"> </tspan><tspan class="value" id="follower_data">12</tspan></tspan>
+<tspan x="380" y="470"><tspan class="cc">. </tspan><tspan class="key">Total PRs:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="pr_data_dots">................</tspan><tspan class="cc"> </tspan><tspan class="value" id="pr_data">28</tspan><tspan class="cc"> | </tspan><tspan class="key">Profile Views:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="views_data_dots">......</tspan><tspan class="cc"> </tspan><tspan class="value" id="views_data">1,177</tspan></tspan>
+<tspan x="380" y="490"><tspan class="cc">. </tspan><tspan class="key">Streak:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="streak_data_dots">..............</tspan><tspan class="cc"> </tspan><tspan class="value" id="streak_data">8 days</tspan><tspan class="cc"> | </tspan><tspan class="key">Best:</tspan><tspan class="cc"> </tspan><tspan class="cc" id="best_streak_dots">........</tspan><tspan class="cc"> </tspan><tspan class="value" id="best_streak">8 days</tspan></tspan>
+</text>
+<text x="970" y="515" text-anchor="end" font-size="10" fill="#64748B">updated: <tspan id="updated_data">2026-12-16 12:22 IST</tspan></text>
+</svg>
