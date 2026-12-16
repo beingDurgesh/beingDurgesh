@@ -2,8 +2,8 @@ name: Profile card
 
 on:
   schedule:
-    # 18:00 UTC = 23:30 IST, after the day's contributions are counted.
-    - cron: "0 18 * * *"
+    # Top of every hour. Scheduled runs can be delayed a few minutes under load.
+    - cron: "0 * * * *"
   workflow_dispatch:
   push:
     branches: [main]

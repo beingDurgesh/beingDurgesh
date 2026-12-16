@@ -6,7 +6,7 @@ The card shows:
     repos / contributed repos / stars / followers   GraphQL
     all-time commits / pull requests                REST search
     current and best contribution streak            GraphQL calendar
-    profile views                                   komarev badge
+    profile views                                   hits.sh API
 
 The script rewrites the text nodes in dark_mode.svg and light_mode.svg, then
 stores the last good values in cache/stats.json.  In CI a failed core query
@@ -24,7 +24,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 import time
 from datetime import date, datetime, time as dtime, timedelta, timezone
@@ -42,7 +41,10 @@ UA = f"{USER}-profile-card"
 
 REST = "https://api.github.com"
 GRAPHQL_URL = f"{REST}/graphql"
-VIEWS_URL = f"https://komarev.com/ghpvc/?username={USER}&style=flat-square&label=VISITORS"
+VIEWS_API = f"https://hits.sh/api/urns/github.com/{USER}/{USER}"
+# komarev's last total was 1,178 and hits.sh counted 2 when we switched, so the
+# offset keeps the card continuous instead of dropping to the new counter's 2.
+VIEWS_OFFSET = 1176
 
 PROFILE_QUERY = """
 query Profile($login: String!) {
@@ -262,15 +264,11 @@ def fetch_search_count(session: requests.Session, kind: str) -> int:
 
 
 def fetch_views() -> int:
-    response = requests.get(VIEWS_URL, headers={"User-Agent": UA}, timeout=30)
+    # The JSON API is read-only; fetching the .svg badge would count this run
+    # as a visit and inflate the number.
+    response = requests.get(VIEWS_API, headers={"User-Agent": UA}, timeout=30)
     response.raise_for_status()
-    numbers = re.findall(r">([\d,]{1,12})<", response.text)
-    if numbers:
-        return int(numbers[-1].replace(",", ""))
-    match = re.search(r"<title>[^<]*?([\d,]+)</title>", response.text)
-    if match:
-        return int(match.group(1).replace(",", ""))
-    raise RuntimeError("could not read the view counter")
+    return int(response.json()["total"]) + VIEWS_OFFSET
 
 
 def dots_for(field_id: str, value: str) -> str:

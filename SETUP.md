@@ -1,8 +1,8 @@
 # Profile card setup
 
 `README.md` is a single dark/light `<picture>` around two SVG cards,
-`dark_mode.svg` and `light_mode.svg`. GitHub Actions refreshes the numbers once
-a day.
+`dark_mode.svg` and `light_mode.svg`. GitHub Actions refreshes the numbers every
+hour.
 
 ## One-time setup
 
@@ -22,11 +22,11 @@ a day.
 3. Open **Actions → Profile card → Run workflow** once. The job should commit
    `dark_mode.svg`, `light_mode.svg`, and `cache/stats.json`.
 
-## Daily update
+## Hourly update
 
-`.github/workflows/update.yml` runs at **18:00 UTC (23:30 IST)** and on demand.
-It runs `update.py`, commits only when something changed, and tags the bot
-commit with `[skip ci]` so it cannot trigger itself.
+`.github/workflows/update.yml` runs at the **top of every hour (UTC)** and on
+demand. It runs `update.py`, commits only when something changed, and tags the
+bot commit with `[skip ci]` so it cannot trigger itself.
 
 ## Where the numbers come from
 
@@ -36,10 +36,14 @@ commit with `[skip ci]` so it cannot trigger itself.
 | Commits | GitHub commit search (`author:beingDurgesh`) |
 | Total PRs | GitHub issue search (`author:beingDurgesh type:pr`) |
 | Streak / best streak | GitHub contribution calendar |
-| Profile views | komarev badge |
+| Profile views | hits.sh |
 
-The view counter is the same komarev badge the old README used. Every daily
-fetch counts as one view, so the number can creep up by roughly one per day.
+The view counter lives at hits.sh. `update.py` reads its JSON API
+(`/api/urns/...`), which is read-only, so a refresh never inflates the count.
+`README.md` carries an invisible 1x1 image of the hits.sh badge; each profile
+view records one hit. The card shows that total plus a fixed offset of 1,176,
+carrying over the 1,178 the old komarev badge had reached. Because the card is
+static, the number updates on the next hourly run.
 
 ## Editing the static rows
 
@@ -82,5 +86,8 @@ These files are no longer used and can be deleted:
 - **Action is green but a number is frozen**: search the job log for a
   `keeping cached ...` warning. A secondary API failed and the last value was
   kept.
+- **Profile views frozen**: hits.sh only counts when the invisible 1x1 image in
+  `README.md` is loaded. Check the job log for `keeping cached views` and query
+  the hits.sh API directly.
 - **A dotted leader collapsed to one dot**: widen the field in `STAT_LAYOUT`
   and rebuild.
