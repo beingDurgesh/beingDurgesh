@@ -228,7 +228,7 @@ def build_svg(theme: str, art: list[str], stats: dict) -> str:
     right_lines = [
         line(30, span("header", "durgesh@github") + span("header", " " + "-" * 42)),
         line(50, kv("OS", "Windows 11, Android, Linux")),
-        line(70, kv("Role", "Data Analyst")),
+        line(70, kv("Role", "Applied AI Engineer")),
         line(90, kv("Tools", "VS Code, OpenCode, Codex")),
         line(110, kv("Status", "Building + Learning + Shipping")),
         line(150, kv("Languages.Programming", "Python, R, SQL")),
